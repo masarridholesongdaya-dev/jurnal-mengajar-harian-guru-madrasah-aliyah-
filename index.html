@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Mengajar MA Ar-Ridho</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animated-bg {
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+    
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .input-field {
+      transition: all 0.2s ease;
+      border: 1.5px solid #e2e8f0;
+      background: rgba(255,255,255,0.7);
+    }
+    .input-field:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      background: #fff;
+    }
+    
+    .btn-submit {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn-submit:hover::before {
+      left: 100%;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(13, 79, 60, 0.4);
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.6s ease forwards; }
+    .fade-in-delay { animation: fadeInUp 0.6s ease 0.2s forwards; opacity: 0; }
+    
+    .decorative-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full animated-bg relative overflow-x-hidden"><!-- Decorative elements -->
+  <div class="decorative-circle" style="width:300px;height:300px;top:-80px;right:-80px;"></div>
+  <div class="decorative-circle" style="width:200px;height:200px;bottom:10%;left:-60px;"></div>
+  <div class="decorative-circle" style="width:150px;height:150px;top:40%;right:-40px;"></div>
+  <header class="w-full pt-8 pb-4 px-4 fade-in">
+   <div class="max-w-2xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 mb-3 px-4 py-1.5 rounded-full bg-white/10 border border-white/20"><i data-lucide="book-open" style="width:18px;height:18px;color:#a7f3d0;"></i>
+     <p data-template-id="page-subtitle" class="canva-text"></p>
+    </div>
+    <h1 data-template-id="page-title" class="canva-text font-bold"></h1>
+   </div>
+  </header>
+  <main class="max-w-2xl mx-auto px-4 pb-10 fade-in-delay">
+   <form id="journal-form" data-template-id="form-card" class="canva-card glass-card rounded-2xl p-7 space-y-5 shadow-2xl border border-white/30">
+    <div><label data-template-id="label-hari" for="hari" class="canva-text block mb-1.5 font-medium text-sm"></label> <input id="hari" name="hari" type="text" required class="input-field w-full rounded-xl px-4 py-2.5">
+    </div>
+    <div><label data-template-id="label-tanggal" for="tanggal" class="canva-text block mb-1.5 font-medium text-sm"></label> <input id="tanggal" name="tanggal" type="date" required class="input-field w-full rounded-xl px-4 py-2.5">
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+     <div><label data-template-id="label-jam-mulai" for="jam_mulai" class="canva-text block mb-1.5 font-medium text-sm"></label> <input id="jam_mulai" name="jam_mulai" type="time" required class="input-field w-full rounded-xl px-4 py-2.5">
+     </div>
+     <div><label data-template-id="label-jam-selesai" for="jam_selesai" class="canva-text block mb-1.5 font-medium text-sm"></label> <input id="jam_selesai" name="jam_selesai" type="time" required class="input-field w-full rounded-xl px-4 py-2.5">
+     </div>
+    </div>
+    <div><label data-template-id="label-kelas" for="kelas" class="canva-text block mb-1.5 font-medium text-sm"></label> <select id="kelas" name="kelas" required class="input-field w-full rounded-xl px-4 py-2.5"> <option value="">-- Pilih Kelas --</option> <option value="X-PPLG-1">X-PPLG-1</option> <option value="XI-PPLG-2">XI-PPLG-2</option> <option value="XII-PPLG-3">XII-PPLG-3</option> </select>
+    </div>
+    <div><label data-template-id="label-guru" for="nama_guru" class="canva-text block mb-1.5 font-medium text-sm"></label> <select id="nama_guru" name="nama_guru" required class="input-field w-full rounded-xl px-4 py-2.5"> <option value="">-- Pilih Guru --</option> <option>ACH KURYADI</option><option>ISMAIL ANSHORI</option><option>JHOHANSYAH</option><option>ABD HAMID</option><option>WASIL WAHYUDI</option><option>ABD GAFUR</option><option>MOH ALI</option><option>SYAIFUL UMAM</option><option>HASBULLAH</option><option>HANAFI</option><option>RAHMAN RASYID</option><option>NORRASYID</option><option>MAHBUBAH</option><option>IMAMATUL KHOZAIMAH</option><option>MOH SHOLEHODDIN</option><option>MOH ROFIQI</option><option>MARIYATUL KIPTIYAH</option><option>ALVIN FAHMI</option><option>MUHAMMAD ASPUR</option><option>KHOIRUL ULFAH</option><option>ABDUL HAMID</option> </select>
+    </div>
+    <div><label data-template-id="label-mapel" for="mata_pelajaran" class="canva-text block mb-1.5 font-medium text-sm"></label> <select id="mata_pelajaran" name="mata_pelajaran" required class="input-field w-full rounded-xl px-4 py-2.5"> <option value="">-- Pilih Mata Pelajaran --</option> <option>Sullam Munajah</option><option>Mustholatul Hadist</option><option>Bahasa Indonesia</option><option>Matematika</option><option>Sosiologi</option><option>Ekonomi</option><option>Geografi</option><option>Ad-Dasuki</option><option>Sejarah Indonesia</option><option>PKN</option><option>Bahasa Arab</option><option>Bahasa Inggris</option><option>Pencak Silat</option><option>Disign Visual</option><option>Pramuka</option> </select>
+    </div>
+    <div><label data-template-id="label-materi" for="materi_pembelajaran" class="canva-text block mb-1.5 font-medium text-sm"></label> <textarea id="materi_pembelajaran" name="materi_pembelajaran" rows="2" required class="input-field w-full rounded-xl px-4 py-2.5 resize-none"></textarea>
+    </div>
+    <div><label data-template-id="label-pembahasan" for="materi_pembahasan" class="canva-text block mb-1.5 font-medium text-sm"></label> <textarea id="materi_pembahasan" name="materi_pembahasan" rows="2" required class="input-field w-full rounded-xl px-4 py-2.5 resize-none"></textarea>
+    </div>
+    <div><label data-template-id="label-ketuntasan" for="ketuntasan" class="canva-text block mb-1.5 font-medium text-sm"></label> <select id="ketuntasan" name="ketuntasan" required class="input-field w-full rounded-xl px-4 py-2.5"> <option value="">-- Pilih --</option> <option value="Tuntas">Tuntas</option> <option value="Belum Tuntas">Belum Tuntas</option> </select>
+    </div><button data-template-id="submit-btn" type="submit" class="canva-button btn-submit w-full py-3.5 rounded-xl font-bold text-lg"></button>
+    <div id="success-msg" class="hidden text-center py-3 rounded-xl bg-emerald-50 border border-emerald-200">
+     <p data-template-id="success-text" class="canva-text font-bold"></p>
+    </div>
+    <div id="error-msg" class="hidden text-center py-3 rounded-xl bg-red-50 border border-red-200">
+     <p class="text-red-700 font-medium">Gagal mengirim data. Silakan coba lagi.</p>
+    </div>
+   </form>
+   <div class="mt-8 text-center">
+    <p data-template-id="apps-script-note" class="canva-text text-sm"></p>
+    <pre class="mt-3 text-left bg-gray-900/90 backdrop-blur text-emerald-300 text-xs p-5 rounded-xl overflow-x-auto border border-gray-700"><code>function doPost(e) {
+  var sheet = SpreadsheetApp.openById("1JcuEmfZVUK_3iSWaDw37YbMMFvJ1shpj2tbBHoCFi0A").getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.hari,
+    data.tanggal,
+    data.jam_mulai,
+    data.jam_selesai,
+    data.kelas,
+    data.nama_guru,
+    data.mata_pelajaran,
+    data.materi_pembelajaran,
+    data.materi_pembahasan,
+    data.ketuntasan
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status:"success"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  return doPost(e);
+}</code></pre>
+   </div>
+  </main>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    lucide.createIcons();
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwd8zUzpd8MkwNYveFVLTm_0lN7DABiwivm-L54Rch1fz1Y49bkvMtTQ-_Pm2ePLPmE/exec";
+
+    document.getElementById('journal-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('[data-template-id="submit-btn"]');
+      const successMsg = document.getElementById('success-msg');
+      const errorMsg = document.getElementById('error-msg');
+
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      btn.style.opacity = '0.7';
+
+      const payload = {
+        hari: form.hari.value,
+        tanggal: form.tanggal.value,
+        jam_mulai: form.jam_mulai.value,
+        jam_selesai: form.jam_selesai.value,
+        kelas: form.kelas.value,
+        nama_guru: form.nama_guru.value,
+        mata_pelajaran: form.mata_pelajaran.value,
+        materi_pembelajaran: form.materi_pembelajaran.value,
+        materi_pembahasan: form.materi_pembahasan.value,
+        ketuntasan: form.ketuntasan.value
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        successMsg.classList.remove('hidden');
+        form.reset();
+      } catch (err) {
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'KIRIM DATA';
+        btn.style.opacity = '1';
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a01169563beaa452',t:'MTc3OTY3OTMwMg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
